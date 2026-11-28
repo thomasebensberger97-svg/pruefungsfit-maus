@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#c0504d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Prüfungsfit" />
+  <title>Prüfungsfit mit der Maus</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+<div id="app">
+  <!-- Spielszene -->
+  <div id="game-area">
+    <canvas id="game" aria-label="Spielwelt: Die Maus läuft durch das Stadtparkhotel"></canvas>
+    <div id="hud" class="hud">
+      <button id="btn-pause" class="hud-btn" aria-label="Pause">⏸</button>
+      <div class="hud-info">
+        <span id="hud-station" class="hud-station"></span>
+        <span id="hud-points" class="hud-points"></span>
+        <span id="hud-stars" class="hud-stars"></span>
+      </div>
+      <div class="hud-bar" aria-hidden="true">
+        <div id="hud-progress-fill" class="hud-fill"></div>
+        <span id="hud-mouse-icon" class="hud-mouse">🐭</span>
+        <span class="hud-cheese">🧀</span>
+      </div>
+      <button id="btn-sound" class="hud-btn" aria-label="Ton an oder aus">🔇</button>
+    </div>
+    <div id="name-tag" class="name-tag" hidden></div>
+    <div id="badge" class="badge" hidden></div>
+  </div>
+
+  <!-- Hochformat: Leiste unter der Szene -->
+  <div id="game-panel" class="game-panel">
+    <p id="panel-title" class="panel-title"></p>
+    <div id="panel-dots" class="panel-dots" aria-label="Stationen"></div>
+    <p class="panel-line"><span id="panel-area"></span></p>
+    <p id="panel-hint" class="panel-hint"></p>
+  </div>
+
+  <!-- Fragekarte -->
+  <section id="card" class="card" hidden aria-live="polite"></section>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="screen-root"></div>
+  <div id="modal-root"></div>
+</div>
+  <noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
